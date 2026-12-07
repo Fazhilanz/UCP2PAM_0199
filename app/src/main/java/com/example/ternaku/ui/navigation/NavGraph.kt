@@ -12,6 +12,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ternaku.ui.auth.AuthViewModel
 import com.example.ternaku.ui.auth.LoginScreen
+import androidx.compose.ui.unit.dp
 
 object Routes {
     const val SPLASH = "splash"
