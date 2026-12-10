@@ -1,3 +1,4 @@
+
 package com.example.ternaku.ui.auth
 
 import androidx.compose.foundation.layout.*
@@ -13,7 +14,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun LoginScreen(
     viewModel: AuthViewModel,
-    onLoginSuccess: () -> Unit
+    onLoginSuccess: () -> Unit,
+    onNavigateToRegister: () -> Unit
 ) {
     val state = viewModel.uiState
     var email by remember { mutableStateOf("") }
@@ -33,9 +35,15 @@ fun LoginScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("TernakKU", style = MaterialTheme.typography.headlineLarge)
+        Text(
+            "TernakKU",
+            style = MaterialTheme.typography.headlineLarge
+        )
+
         Spacer(Modifier.height(4.dp))
-        Text("Masuk untuk mengelola ternak", style = MaterialTheme.typography.bodyMedium)
+
+        Text("Masuk untuk mengelola ternak")
+
         Spacer(Modifier.height(32.dp))
 
         OutlinedTextField(
@@ -43,9 +51,12 @@ fun LoginScreen(
             onValueChange = { email = it },
             label = { Text("Email") },
             singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Email
+            ),
             modifier = Modifier.fillMaxWidth()
         )
+
         Spacer(Modifier.height(12.dp))
 
         OutlinedTextField(
@@ -54,18 +65,26 @@ fun LoginScreen(
             label = { Text("Password") },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 
         state.error?.let {
             Spacer(Modifier.height(12.dp))
-            Text(it, color = MaterialTheme.colorScheme.error)
+            Text(
+                it,
+                color = MaterialTheme.colorScheme.error
+            )
         }
 
         Spacer(Modifier.height(24.dp))
+
         Button(
-            onClick = { viewModel.login(email, password) },
+            onClick = {
+                viewModel.login(email, password)
+            },
             enabled = !state.isLoading,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -76,6 +95,21 @@ fun LoginScreen(
                 )
             } else {
                 Text("Login")
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("Belum punya akun?")
+
+            TextButton(
+                onClick = onNavigateToRegister
+            ) {
+                Text("Daftar")
             }
         }
     }
