@@ -38,6 +38,29 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun register(username: String, email: String, password: String) {
+        if (username.isBlank() || email.isBlank() || password.isBlank()) {
+            uiState = AuthUiState(error = "Semua kolom wajib diisi")
+            return
+        }
+
+        viewModelScope.launch {
+            uiState = AuthUiState(isLoading = true)
+
+            uiState = when (
+                val result = repository.register(
+                    username.trim(),
+                    email.trim(),
+                    password
+                )
+            ) {
+                is Resource.Success -> AuthUiState(success = true)
+                is Resource.Error -> AuthUiState(error = result.message)
+            }
+        }
+    }
+
+
     fun resetState() {
         uiState = AuthUiState()
     }
