@@ -39,7 +39,7 @@ data class Hewan(
     val id: Int,
     val nama: String,
     val jenis: String,
-    val tanggal_lahir: String,
+    val tanggal_lahir: String?,
     val harga: Long,
     val status: String
 )
@@ -47,7 +47,7 @@ data class Hewan(
 data class HewanRequest(
     val nama: String,
     val jenis: String,
-    val tanggal_lahir: String,
+    val tanggal_lahir: String?,
     val harga: Long,
     val status: String
 )
